@@ -1,0 +1,96 @@
+<?xml version="1.0" ?>
+<argos-configuration>
+
+  <!-- ************************* -->
+  <!-- * General configuration * -->
+  <!-- ************************* -->
+  <framework>
+    <system threads="0" />
+    <!-- 5 minutes. Change random_seed to start somewhere else, facing another way. -->
+    <experiment length="300" ticks_per_second="10" random_seed="2" />
+  </framework>
+
+  <!-- *************** -->
+  <!-- * Controllers * -->
+  <!-- *************** -->
+  <controllers>
+    <controller1 library="build/lib/libpipuck_controller1"
+                 id="controller1">
+      <actuators>
+        <pipuck_differential_drive implementation="default" />
+        <pipuck_leds implementation="color" medium="leds" />
+      </actuators>
+      <sensors>
+        <!-- range: the rangefinders see up to 20 cm. Read them through noisy_rangefinders.hpp -->
+        <pipuck_rangefinders implementation="default" range="0.2" show_rays="true" />
+        <pipuck_system implementation="default" />
+      </sensors>
+      <params />
+    </controller1>
+  </controllers>
+
+  <!-- ****************** -->
+  <!-- * Loop functions * -->
+  <!-- ****************** -->
+  <!-- The referee: places the robot, counts visited cells and touches, prints the score -->
+  <loop_functions library="build/lib/libex1_loop_functions"
+                  label="ex1_loop_functions" />
+
+  <!-- *********************** -->
+  <!-- * Arena configuration * -->
+  <!-- *********************** -->
+  <arena size="4, 4, 1" positional_index="grid">
+    <!-- walls -->
+    <box id="wall_north" size="4,0.1,0.5" movable="false"><body position="0,2,0" orientation="0,0,0"/></box>
+    <box id="wall_south" size="4,0.1,0.5" movable="false"><body position="0,-2,0" orientation="0,0,0"/></box>
+    <box id="wall_east" size="0.1,4,0.5" movable="false"><body position="2,0,0" orientation="0,0,0"/></box>
+    <box id="wall_west" size="0.1,4,0.5" movable="false"><body position="-2,0,0" orientation="0,0,0"/></box>
+
+    <!-- obstacles: four inner walls, making rooms with corners and doorways, and three boxes -->
+    <box id="wall_a" size="1.5,0.1,0.5" movable="false"><body position="-1.25,0.5,0" orientation="0,0,0"/></box>
+    <box id="wall_b" size="0.1,1.5,0.5" movable="false"><body position="0.5,1.25,0" orientation="0,0,0"/></box>
+    <box id="wall_c" size="1.5,0.1,0.5" movable="false"><body position="1.25,-0.5,0" orientation="0,0,0"/></box>
+    <box id="wall_d" size="0.1,1.5,0.5" movable="false"><body position="-0.5,-1.25,0" orientation="0,0,0"/></box>
+    <box id="box_a" size="0.3,0.3,0.3" movable="false"><body position="1.2,1.2,0" orientation="0,0,0"/></box>
+    <box id="box_b" size="0.3,0.3,0.3" movable="false"><body position="-1.2,-1.2,0" orientation="0,0,0"/></box>
+    <box id="box_c" size="0.4,0.4,0.3" movable="false"><body position="0.0,0.0,0" orientation="0,0,0"/></box>
+
+    <!-- the robot. The referee moves it to a random free place at the start -->
+    <pipuck id="pipuck0" led_medium="leds">
+      <body position="-1.6,1.6,0" orientation="0,0,0"/>
+      <controller config="controller1"/>
+    </pipuck>
+
+  </arena>
+
+  <!-- ******************* -->
+  <!-- * Physics engines * -->
+  <!-- ******************* -->
+  <physics_engines>
+    <dynamics2d id="dyn2d" />
+  </physics_engines>
+
+  <!-- ********* -->
+  <!-- * Media * -->
+  <!-- ********* -->
+  <media>
+    <led id="leds"/>
+  </media>
+
+  <!-- ****************** -->
+  <!-- * Visualization * -->
+  <!-- ****************** -->
+  <!-- Green squares: cells visited so far. Red rings: where the robot touched something -->
+  <visualization>
+    <qt-opengl show_boundary="false">
+      <user_functions library="build/lib/libex1_loop_functions"
+                      label="ex1_qt_user_functions" />
+      <camera>
+        <placements>
+          <placement index="0" position="0,0,4.5" look_at="0,0,0" up="0,1,0"/>
+        </placements>
+      </camera>
+    </qt-opengl>
+  </visualization>
+
+</argos-configuration>

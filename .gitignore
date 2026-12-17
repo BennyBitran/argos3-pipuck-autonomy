@@ -1,0 +1,10 @@
+build/
+.vscode/
+.idea/
+*.so
+*.o
+*.a
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
