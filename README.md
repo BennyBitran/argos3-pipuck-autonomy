@@ -2,6 +2,9 @@
 
 Autonomous mobile robotics navigation and control architectures implemented in **C++** for the **Pi-Puck** differential-drive platform inside the **ARGoS3** physics simulator.
 
+![ARGoS3 Pi-Puck Occluded Mission Arena and Behavior Tree](assets/pipuck_mission_arena.png)
+
+
 > **Scope:** Contains completed navigation exercises (`ex1_fsm_exploration` and `ex2_behavior_tree_navigation`).
 
 ---
